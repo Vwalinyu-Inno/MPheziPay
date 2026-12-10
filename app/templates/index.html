@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPhezPay MW</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+     <style>
+    header {
+        text-align: center;
+        padding: 30px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .brand-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 10px;
+    }
+
+    .brand-logo {
+        width: 75px;
+        height: auto;
+        object-fit: contain;
+    }
+
+    header h1 {
+        margin: 0;
+        font-size: 2.2rem;
+        color: #111111;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+    }
+
+    header h1 span {
+        font-size: 1.2rem;
+        color: #f59e0b;
+        vertical-align: super;
+        margin-left: 4px;
+    }
+
+    header p {
+        margin: 0;
+        color: #64748b;
+        font-size: 1rem;
+        font-weight: 500;
+    }
+
+    .brand-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 8px;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.brand-text p {
+    margin: 0;
+    color: #64748b;
+    font-size: 1rem;
+    font-weight: 500;
+}
+</style>
+     
+    
+</head>
+<body>
+    <header>
+    <div class="brand-container">
+        <img
+            src="{{ url_for('static', filename='images/logo2.webp') }}"
+            alt="MPhezPay Logo"
+            class="brand-logo"
+        >
+
+        <div class="brand-text">
+            <h1>MPhezPay <span>MW</span></h1>
+            <p>Non-Custodial BTC to Local Payouts</p>
+        </div>
+    </div>
+</header>
+    <main>
+        <section id="screen-form" class="card active">
+            <h2>Send Payment</h2>
+            <form id="payment-form" novalidate>
+                <div class="form-group">
+                    <label for="currency">Destination Currency</label>
+                    <select id="currency" required>
+                        <option value="NGN">NGN — Nigeria (Bank)</option>
+                        <option value="ZAR">ZAR — South Africa (Bank)</option>
+                        <option value="KES">KES — Kenya (Bank / M-Pesa)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="bankCode">Supplier Bank / Provider</label>
+                    <select id="bankCode" required><option value="">Loading banks…</option></select>
+                </div>
+                <div class="form-group">
+                    <label for="accountNumber">Account Number / Phone</label>
+                    <input type="text" id="accountNumber" required placeholder="e.g. 0123456789">
+                </div>
+                <div class="form-group">
+                    <label for="amount">Amount in <span id="currency-label">NGN</span></label>
+                    <input type="number" id="amount" step="0.01" min="1" required placeholder="1000.00">
+                </div>
+                {% if default_demo %}
+                <div class="form-group demo-toggle">
+                    <label><input type="checkbox" id="demoMode" checked> Use Demo Mode (Mock Payout)</label>
+                </div>
+                {% endif %}
+                <button type="submit" id="btn-verify" class="btn-primary">Verify Supplier Account</button>
+            </form>
+            <div id="error-msg" class="error hidden"></div>
+        </section>
+
+        <section id="screen-confirm" class="card hidden">
+            <h2>Confirm Supplier</h2>
+            <div class="confirm-box">
+                <p class="confirm-label">Verified Account Name</p>
+                <p id="confirm-name" class="confirm-name">—</p>
+                <p class="confirm-amount">You will pay <strong id="confirm-fiat">—</strong> to this supplier.</p>
+            </div>
+            <div class="confirm-warning">⚠️ Once confirmed, a 90-second rate lock begins. The supplier's name cannot be changed after payment.</div>
+            <button id="btn-confirm-pay" class="btn-primary">Confirm &amp; Pay</button>
+            <button id="btn-back" class="btn-secondary">← Back / Edit Details</button>
+        </section>
+
+        <section id="screen-checkout" class="card hidden">
+            <h2>Lock Invoice</h2>
+            <div class="receipt-details">
+                <p><span>Supplier:</span> <strong id="res-name">—</strong></p>
+                <p><span>Amount:</span> <strong id="res-fiat">—</strong></p>
+                <p><span>BTC Amount:</span> <strong id="res-sats">—</strong> sats</p>
+                <p class="timer">Rate locked for: <strong id="timer">90</strong>s</p>
+            </div>
+            <div class="qr-container">
+                <img id="qr-image" src="" alt="Lightning Invoice QR">
+                <p class="qr-hint">Scan with a Lightning wallet on another device, or use the buttons below.</p>
+            </div>
+            <div class="action-buttons">
+                <a href="#" id="btn-open-wallet" class="btn-secondary">Open in Lightning Wallet</a>
+                <button type="button" id="btn-copy-invoice" class="btn-secondary">Copy Lightning Invoice</button>
+            </div>
+            <button id="btn-simulate" class="btn-primary hidden" style="margin-top:10px;">Simulate BTC Payment (Demo)</button>
+            <p class="status-text" style="margin-top:15px;">Waiting for payment…</p>
+        </section>
+
+        <section id="screen-status" class="card hidden">
+            <h2>Processing Payment</h2>
+            <div class="status-tracker">
+                <div class="step" id="step-btc">Awaiting BTC</div>
+                <div class="step" id="step-convert">Converting</div>
+                <div class="step" id="step-paid">Paid to Bank</div>
+            </div>
+            <div id="success-receipt" class="hidden">
+                <h3>✅ Payment Successful</h3>
+                <p>Ref: <span id="res-ref">—</span></p>
+                <button class="btn-primary" onclick="window.location.reload()">Make Another Payment</button>
+            </div>
+        </section>
+    </main>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

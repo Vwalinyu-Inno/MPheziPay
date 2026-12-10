@@ -1,0 +1,44 @@
+:root { --primary: #F7931A; --bg: #f4f7f6; --card-bg: #ffffff; --text: #333; --text-light: #666; --border: #e0e0e0; --success: #28a745; }
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
+header { text-align: center; padding: 20px; background: var(--card-bg); border-bottom: 2px solid var(--primary); margin-bottom: 20px; }
+header h1 span { color: var(--primary); }
+header p { font-size: 0.9rem; color: var(--text-light); }
+main { padding: 0 15px; max-width: 500px; margin: 0 auto; }
+.card { background: var(--card-bg); padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); margin-bottom: 20px; }
+.hidden { display: none !important; }
+h2 { font-size: 1.2rem; margin-bottom: 15px; color: var(--text); }
+.form-group { margin-bottom: 15px; }
+label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; color: var(--text-light); }
+input[type="text"], input[type="number"], select { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; outline: none; }
+input:focus, select:focus { border-color: var(--primary); }
+.demo-toggle { background: #fff3cd; padding: 10px; border-radius: 8px; font-size: 0.85rem; border: 1px solid #ffeeba; }
+.btn-primary, .btn-secondary { display: block; width: 100%; padding: 14px; border: none; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; text-align: center; text-decoration: none; }
+.btn-primary { background: var(--primary); color: white; }
+.btn-secondary { background: #f8f9fa; color: var(--text); border: 1px solid var(--border); margin-top: 8px; }
+.btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+.error { background: #f8d7da; color: #721c24; padding: 10px; border-radius: 8px; margin-top: 15px; font-size: 0.9rem; }
+.receipt-details { background: var(--bg); padding: 15px; border-radius: 8px; margin-bottom: 15px; }
+.receipt-details p { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.9rem; }
+.timer { color: #d9534f; font-weight: bold; border-top: 1px dashed var(--border); padding-top: 8px; margin-top: 8px; }
+.qr-container { text-align: center; margin: 20px 0; }
+.qr-container img { width: 200px; height: 200px; border: 1px solid var(--border); border-radius: 8px; padding: 5px; }
+.qr-hint { font-size: 0.8rem; color: var(--text-light); margin-top: 10px; }
+.status-text { text-align: center; font-weight: bold; color: var(--primary); animation: pulse 1.5s infinite; }
+@keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+.status-tracker { display: flex; flex-direction: column; gap: 10px; margin: 20px 0; }
+.step { padding: 12px; background: var(--bg); border-radius: 8px; color: var(--text-light); border-left: 4px solid var(--border); font-weight: 600; }
+.step.active { background: #fff3cd; border-left-color: var(--primary); color: var(--text); }
+.step.done { background: #d4edda; border-left-color: var(--success); color: #155724; }
+.confirm-box { background: var(--bg); padding: 18px; border-radius: 8px; margin-bottom: 14px; }
+.confirm-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-light); margin-bottom: 4px; }
+.confirm-name { font-size: 1.25rem; font-weight: 700; color: var(--success); margin-bottom: 12px; }
+.confirm-amount { font-size: 0.95rem; color: var(--text); }
+.confirm-warning { background: #fff3cd; border-left: 4px solid #ffc107; padding: 10px 12px; border-radius: 6px; font-size: 0.85rem; margin-bottom: 16px; }
+.action-buttons { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.ledger-container { max-width: 1000px; }
+.ledger-summary { background: var(--card-bg); padding: 20px; border-radius: 12px; margin-bottom: 20px; text-align: center; }
+.ledger-table { width: 100%; border-collapse: collapse; background: var(--card-bg); border-radius: 12px; overflow: hidden; font-size: 0.85rem; }
+.ledger-table th, .ledger-table td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border); }
+.ledger-table th { background: var(--primary); color: white; }
+.mono { font-family: monospace; }
